@@ -462,7 +462,7 @@
   ];
   BLESSINGS.push({word:'星愿',line:'把整个童话宇宙，折进这张贺卡。',full:'把整个童话宇宙折进一张贺卡，将无限的欢乐、温暖与祝福送给每一个相信圣诞魔法的人。'});
   var FESTIVALS = {
-    christmas:{ label:'圣诞', eyebrow:'Merry Christmas', coverTitle:'圣诞小世界',
+    christmas:{ label:'圣诞', eyebrow:'Merry Christmas', coverTitle:'圣诞星球',
       coverSub:'小 莹 为 你 挑 的 祝 福', town:'圣诞小镇',
       chapter:'一整颗圣诞星球，悄然苏醒', pageLabel:'十二月 · 圣诞' },
     newyear:{ label:'新年', eyebrow:'Happy New Year', coverTitle:'新年小世界',
@@ -808,7 +808,7 @@
     scene.add(pts);
     return mat;
   }
-  var starMat1 = makeStars(1800, 55, 95, 0.85, 0xffffff, 0.9);
+  var starMat1 = makeStars(2350, 55, 95, 1.12, 0xffffff, 0.9);
   var starMat2 = makeStars(420, 50, 90, 0.5, 0xffe3ae, 0.75);
 
   var moon = glowSprite(0xf4ecd2, 17, 0.95);
@@ -1153,7 +1153,7 @@
       [-4.35,-3.25,1.05,.95,.1],[-1.95,-3.35,1.15,1,-.05],[-0.75,-3.4,1,.95,.04],
       [0.55,-3.4,1.1,1,-.04],[1.75,-3.35,1,.95,.06],[-4.45,-1.15,1,.95,1.57],
       [-4.5,0.25,1.05,.95,1.57],[4.45,-1.15,1,.95,-1.57],[4.5,0.3,1.05,.95,-1.57],
-      [-4.4,3.35,1.05,.95,.5],[4.4,3.35,1.05,.95,-.5],[-2.15,3.6,.95,.9,.12],
+      [-4.4,3.35,1.05,.95,.5],[4.4,3.35,1.05,.95,-.5],
       [2.2,3.6,.95,.9,-.12],[-3.25,-3.0,1.5,2.1,.22],[3.3,-3.05,.95,.95,-.18],
       [-2.7,2.45,1.05,.6,.35],[-2.7,-0.95,1.05,.6,1.57],[2.75,-0.95,1.05,.6,-1.57]
     ];
@@ -1179,7 +1179,7 @@
     });
     /* pines as ink dots */
     ctx.fillStyle = 'rgba(38,84,62,.85)';
-    [[-4.7,-2.6],[2.75,-3.75],[-4.75,1.5],[4.75,1.55],[-3.6,3.75],
+    [[-4.7,-2.6],[2.75,-3.75],[-4.75,1.5],[4.75,1.55],[-4.77,4.28],
      [3.65,3.8],[-1.55,-1.15],[1.6,-1.2]].forEach(function(pt){
       ctx.beginPath(); ctx.arc(X(pt[0]), Z(pt[1]), 9, 0, 6.29); ctx.fill();
       ctx.beginPath(); ctx.arc(X(pt[0]), Z(pt[1]), 16, 0, 6.29);
@@ -1227,9 +1227,9 @@
         '  float d = diag + (n - 0.5) * 0.17;',
         '  float sweep = mix(-0.1, 1.18, uDraw);',
         '  float reveal = 1.0 - smoothstep(sweep - 0.055, sweep + 0.015, d);',
-        '  float sweepOn = smoothstep(0.01, 0.1, uDraw) * (1.0 - smoothstep(0.93, 1.0, uDraw));',
-        '  float meniscus = exp(-pow((d - sweep) * 26.0, 2.0)) * sweepOn;',
-        '  float goldEdge = exp(-pow((d - sweep - 0.014) * 44.0, 2.0)) * sweepOn;',
+        '  float inkActive = smoothstep(0.01, 0.1, uDraw) * (1.0 - smoothstep(0.93, 1.0, uDraw));',
+        '  float meniscus = exp(-pow((d - sweep) * 26.0, 2.0)) * inkActive;',
+        '  float goldEdge = exp(-pow((d - sweep - 0.014) * 44.0, 2.0)) * inkActive;',
         '  vec3 col = mix(tex.rgb, vec3(0.16, 0.15, 0.2), meniscus * 0.38);',
         '  col += vec3(0.98, 0.78, 0.42) * goldEdge * 0.55;',
         '  float a = tex.a * reveal * uFade;',
@@ -1542,7 +1542,6 @@
   /* front corners */
   house(-4.4, 3.35, 1.05, 1.45, 0.95, walls[6], roofs[4], 0.5, distDelay(-4.4, 3.35));
   house(4.4, 3.35, 1.05, 1.6, 0.95, walls[0], roofs[1], -0.5, distDelay(4.4, 3.35));
-  house(-2.15, 3.6, 0.95, 1.25, 0.9, walls[1], roofs[2], 0.12, distDelay(-2.15, 3.6));
   house(2.2, 3.6, 0.95, 1.35, 0.9, walls[3], roofs[0], -0.12, distDelay(2.2, 3.6));
 
   /* church with spire, back-left */
@@ -1714,7 +1713,7 @@
     return grp;
   }
   [[-4.7,-2.6,1.1],[2.75,-3.75,1.0],
-   [-4.75,1.5,0.95],[4.75,1.55,1.0],[-3.6,3.75,0.9],[3.65,3.8,0.95],
+   [-4.75,1.5,0.95],[4.75,1.55,1.0],[-4.77,4.28,.49],[3.65,3.8,0.95],
    [-1.55,-1.15,0.8],[1.6,-1.2,0.85]
   ].forEach(function(p){ pine(p[0], p[1], p[2]); });
 
@@ -2210,7 +2209,7 @@
       var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.35, 8),
         new THREE.MeshStandardMaterial({ color:0xd9b26a, roughness:0.3, metalness:0.8 }));
       rod.position.y = 0.45;
-      horse.add(body,head,saddle,rod);
+      horse.add(body,head,saddle,rod);horse.scale.setScalar(1.19);rod.scale.y=1/1.19;rod.position.y/=1.19;
       trim(horse,a=>{
         const fur=horseColors[i],kind=i%3;
         a('ball',fur,.24,.163,0,.295,.28,.264);
@@ -2484,8 +2483,8 @@
     magicCircle.visible=openT<.6;
     sled.visible=openT>.89;
     if(!sled.visible)flyingTime=0;else if(!reduced)flyingTime+=dt;
-    let a=flyingTime*.245-.26;
-    sled.position.set(6.35*Math.sin(a),6.48+.38*Math.sin(a*3),-1.95*Math.cos(a));
+    let a=flyingTime*.205-.47;
+    sled.position.set(6.35*Math.sin(a),6.66+.31*Math.sin(a*3),-1.95*Math.cos(a));
     sled.rotation.y=-Math.atan2(1.95*Math.sin(a),6.35*Math.cos(a));sled.rotation.z=.105*Math.cos(a*3);
     sled.scale.setScalar(Math.max(.001,clamp((openT-.89)/.11,0,1))*.88);
     for(let [leg,d,b,k] of deerLegs)leg.rotation.z=d*.6+.48*Math.sin(5*flyingTime+b*1.7+k+d);
@@ -2886,14 +2885,14 @@
     { name:'冰河 · 拱桥', az:-0.48, pol:1.1, rad:11.2, target:[0.9,0.45,1.75], fov:0.88, ap:0.72,
       mood:{ hemi:0.66, moon:1.3, warm:0.16, fog:0.0072, exp:0.98 } },
     { name:'广州塔 · 珠江夜色', az:.52,pol:1.31,rad:11.2,target:[3.58,3.6,-2.86],fov:.95,ap:.6,mood:{hemi:.52,moon:1.04,warm:.31,fog:.007,exp:1.0}},
-    { name:'动物旋转木马', az:-.22, pol:1.36, rad:5.85, target:[-3.05,1.08,2.55], fov:0.8, ap:0.85,
+    { name:'动物旋转木马', az:.06, pol:1.46, rad:4.95, target:[-3.05,1.04,2.95], fov:0.8, ap:0.85,
       mood:{ hemi:0.52, moon:1.0, warm:0.38, fog:0.009, exp:1.02 } },
     { name:'星光宫殿',az:-.57,pol:1.21,rad:10.1,target:[-3,2.75,-2.4],fov:.87,ap:.61,mood:{hemi:.56,moon:1.13,warm:.41,fog:.008,exp:1}},
     { name:'信件 · 树顶的星', az:0.16, pol:0.8, rad:12.4, target:[0.65,2.35,1.1], fov:0.8, ap:0.9,
       mood:{ hemi:0.48, moon:0.92, warm:0.46, fog:0.01, exp:1.05 } }
   ];
   var tour = { active:false, idx:0, segT:0, from:null, to:null };
-  var TRAVEL = 4.6, SEG = 7.4;
+  var TRAVEL = 4.6, SEG = 8.6;
   function tourWaypoint(i){
     var c = TOUR[i];
     var scale = clamp(baseRadius() / 16.4, 1, 1.42);
@@ -3020,7 +3019,7 @@
       openBtn.hidden = true; blessingBtn.hidden = true;
     } else {
       hintLine.innerHTML = '小镇活起来了，<b>' + escHtml(displayName()) + '</b>';
-      hintSub.textContent = '拖 动 环 绕 · 静 置 巡 游 · 点 信 件 / 树 顶 的 星';
+      hintSub.textContent = '拖动环绕　·　轻点信件或星星';
       openBtn.hidden = true;
       blessingBtn.hidden = $('blessingCard').classList.contains('show');
     }
@@ -3045,7 +3044,7 @@
     Music.flip();
     phase = 'opening';
     openBook._stage = -1;
-    cam.gAz = -0.05; cam.gPol = 0.88; cam.gRad = Math.max(13, baseRadius() - 3.2);
+    cam.gAz=-.05;cam.gPol=1.12;cam.gRad=tourWaypoint(0).rad;
     cam.gTarget.set(0, 0.5, 0);
     lastInteract = performance.now();
     fireBurst(new THREE.Vector3(0, 1.2, 0));
@@ -3136,7 +3135,7 @@
     if (pointers.size === 2){
       var pts = Array.from(pointers.values());
       var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchDist > 0) cam.gRad = clamp(cam.gRad * pinchDist / Math.max(20, d), 10.5, 27);
+      if (pinchDist > 0) cam.gRad = clamp(cam.gRad * pinchDist / Math.max(20, d), 4.2, Math.max(32,tourWaypoint(0).rad+3));
       pinchDist = d;
       if (tour.active) stopTour(true);
       return;
@@ -3174,7 +3173,7 @@
   renderer.domElement.addEventListener('wheel', function(ev){
     ev.preventDefault();
     if (tour.active) stopTour(true);
-    cam.gRad = clamp(cam.gRad + ev.deltaY * 0.02, 10.5, 27);
+    cam.gRad = clamp(cam.gRad + ev.deltaY * 0.02, 4.2, Math.max(32,tourWaypoint(0).rad+3));
     lastInteract = performance.now();
   }, { passive:false });
 
@@ -3299,7 +3298,7 @@
   }));
   function viewShot(){
     makerTarget();let a=TOUR[state.shot];cam.gAz=a.az;cam.gPol=a.pol;
-    if(state.shot){cam.gRad=state.shot===4?(innerWidth<=720?9.8:5.8):state.shot===5?(innerWidth<=720?17:10.4):state.shot===3?(innerWidth<=720?18.5:Math.max(11.7,cam.gRad*.61)):cam.gRad*(state.shot===1?.48:.56);cam.gTarget.fromArray(a.target)}
+    if(state.shot){cam.gRad=state.shot===4?(innerWidth<=720?7.8:4.8):state.shot===5?(innerWidth<=720?17:10.4):state.shot===3?(innerWidth<=720?18.5:Math.max(11.7,cam.gRad*.61)):cam.gRad*(state.shot===1?.48:.56);cam.gTarget.fromArray(a.target)}
   }
   $('offline').onclick=function(){
     let html=original.replace('__CARD_DATA__',()=>encodeURIComponent(linkParams()).replace(/'/g,'%27'));
@@ -3386,9 +3385,9 @@
     var W = canvas.width, H = canvas.height, u = W / 1080;
     var saved = { az:cam.az, pol:cam.pol, rad:cam.rad,
       target:cam.target.clone(), aspect:camera.aspect };
-    var wasPhase = phase, wasOpenT = openT;
+    var wasPhase = phase, wasOpenT = openT;let savedFlight=flyingTime;
     if (openT < 1){ cityState(1); }
-    let shot=TOUR[state.shot];cam.az=shot.az;cam.pol=shot.pol;cam.rad=state.shot===3?16:state.shot===4?9:state.shot?18:32;
+    flyingTime=1.4;magic(elapsed,0);trainCars.forEach((car,i)=>trainPose(1.65-i*.119,car));let shot=TOUR[state.shot];cam.az=shot.az;cam.pol=shot.pol;cam.rad=state.shot===3?16:state.shot===4?9:state.shot?18:34;
     camera.clearViewOffset();
     var oldSize=renderer.getSize(new THREE.Vector2()),oldRatio=renderer.getPixelRatio();
     renderer.setPixelRatio(1);renderer.setSize(W,H,false);
@@ -3411,7 +3410,7 @@
     camera.aspect = saved.aspect;
     camera.updateProjectionMatrix();
     if (wasOpenT < 1) cityState(wasOpenT);
-    phase = wasPhase; openT = wasOpenT;
+    phase = wasPhase; openT = wasOpenT;flyingTime=savedFlight;magic(elapsed,0);trainCars.forEach((car,i)=>trainPose(trainAngle-i*.119,car));
 
     var top = ctx.createLinearGradient(0, 0, 0, H * 0.3);
     top.addColorStop(0, 'rgba(8,11,38,.72)'); top.addColorStop(1, 'rgba(8,11,38,0)');
@@ -3638,15 +3637,15 @@
       m.opacity = (0.42 + Math.sin(t * 6.5 + i * 1.7) * 0.07) * (0.1 + 0.9 * detailF);
     });
 
-    magic(t,rawDt);
+    magic(t,Math.min(.15,rawDt));
     /* carousel */
-    carouselSpin.rotation.y += dt * 0.42 * aliveF;
+    carouselSpin.rotation.y += Math.min(.15,rawDt) * 0.52 * aliveF;
     carouselSpin.children.forEach(function(horse){
       horse.position.y = 0.62 + Math.sin(t * 3.1 + horse.userData.ph) * 0.09 * aliveF;
     });
 
     /* train */
-    trainAngle += dt * 0.105 * aliveF;
+    trainAngle += Math.min(.15,rawDt) * 0.16 * aliveF;
     trainCars.forEach(function(car, i){
       trainPose(trainAngle - i * 0.119, car);
     });
@@ -3818,7 +3817,7 @@
     camera.aspect = window.innerWidth / window.innerHeight;
     fitFov();
     renderer.setSize(window.innerWidth, window.innerHeight);
-    if (phase === 'closed') cam.gRad = baseRadius() * 0.74;
+    if (phase === 'closed') cam.gRad = baseRadius() * 0.74;else if(state.mode==='client'&&tour.active){tour.to=tourWaypoint(tour.idx)}
     if (state.mode === 'maker') viewShot();
   });
 

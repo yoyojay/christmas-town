@@ -284,7 +284,7 @@
 #caption{position:fixed;left:0;width:calc(100% - 414px);bottom:4vh;text-align:center;pointer-events:none;color:#ffe6af;text-shadow:0 2px 8px #000;z-index:14}
 #caption span,#caption small{font:10px Georgia;letter-spacing:.28em}#caption strong{display:block;font:26px var(--serif);letter-spacing:.24em;margin:6px 0}#caption small{color:#fff9}
 @media(max-width:720px){#caption{display:none}#maker{padding:0 16px 18px}#brand h1{font-size:14px;letter-spacing:0}#brand p{letter-spacing:.18em}#tabs button{padding:7px 10px}.steps{padding:9px 0}#looks button{height:58px}}
-#shots{grid-template-columns:repeat(4,1fr)}</style>
+#shots{grid-template-columns:repeat(3,1fr)}</style>
 </head>
 <body>
 <div id="world" aria-label="悬浮在星空中的圣诞小世界，可拖动环绕观看"></div>
@@ -393,7 +393,7 @@
     <p class="note" id="makerNote" aria-live="polite"></p>
   </div>
 </section></aside>
-<div id="caption"><span>✦　WINTER COLLECTION　✦</span><strong></strong><small>拖动环绕　 · 　缩放探索</small></div>
+<div id="caption"><span>✦　CHRISTMAS PLANET　✦</span><strong></strong><small>拖动环绕　 · 　缩放探索</small></div>
 
 <div id="foreground" aria-hidden="true">
   <div class="branch" style="left:-150px;bottom:-170px;background:radial-gradient(circle at 60% 40%,rgba(24,64,46,.85),rgba(10,30,24,0) 68%)"></div>
@@ -460,10 +460,11 @@
     { word:'圆满', line:'愿这一年的努力，都被温柔接住。',
       full:'愿这一年的努力，都被温柔接住。圣诞快乐，愿这一年圆圆满满收尾，新一年顺顺利利开场。' }
   ];
+  BLESSINGS.push({word:'星愿',line:'把整个童话宇宙，折进这张贺卡。',full:'把整个童话宇宙折进一张贺卡，将无限的欢乐、温暖与祝福送给每一个相信圣诞魔法的人。'});
   var FESTIVALS = {
-    christmas:{ label:'圣诞', eyebrow:'Merry Christmas', coverTitle:'圣诞小世界',
+    christmas:{ label:'圣诞', eyebrow:'Merry Christmas', coverTitle:'圣诞星球',
       coverSub:'小 莹 为 你 挑 的 祝 福', town:'圣诞小镇',
-      chapter:'这一年翻到这一页，是圣诞', pageLabel:'十二月 · 圣诞' },
+      chapter:'一整颗圣诞星球，悄然苏醒', pageLabel:'十二月 · 圣诞' },
     newyear:{ label:'新年', eyebrow:'Happy New Year', coverTitle:'新年小世界',
       coverSub:'小 莹 为 你 挑 的 祝 福', town:'新年小镇',
       chapter:'这一年翻到这一页，是新年', pageLabel:'一月 · 新年' },
@@ -489,6 +490,7 @@
  var endings=['圣诞快乐','新年快乐','新春大吉','中秋快乐','生日快乐'];
  var wishes=['愿今夜有热茶，有笑声，也有你喜欢的人相伴。','愿新一年的日历里，多一些留给自己的好时光。','愿年夜饭的桌旁，坐满你牵挂的人。','愿今夜的月光，替你把想念送到家。','愿新的一岁，你有时间做喜欢的事，也有人陪你吹蜡烛。'];
  BLESSINGS.push(...[['自在','愿你偶尔也能睡到自然醒，慢慢吃一顿早饭。'],['相伴','谢谢你一直以来的信任，往后的日子，我们慢慢走。'],['勇气','愿你迈出的每一小步，都离心里的远方更近一点。'],['好梦','愿你今晚睡得踏实，明早醒来有好消息。']].map(([word,line])=>({word,line,full:line+'圣诞快乐！'})));
+  state.blessingId=8;
   function festival(){ return FESTIVALS[state.festival] || FESTIVALS.christmas; }
   function $(id){ return document.getElementById(id); }
   function cleanName(s){ return String(s || '').replace(/[<>&]/g,'').trim().slice(0,12); }
@@ -806,7 +808,7 @@
     scene.add(pts);
     return mat;
   }
-  var starMat1 = makeStars(1800, 55, 95, 0.85, 0xffffff, 0.9);
+  var starMat1 = makeStars(2350, 55, 95, 1.12, 0xffffff, 0.9);
   var starMat2 = makeStars(420, 50, 90, 0.5, 0xffe3ae, 0.75);
 
   var moon = glowSprite(0xf4ecd2, 17, 0.95);
@@ -1151,7 +1153,7 @@
       [-4.35,-3.25,1.05,.95,.1],[-1.95,-3.35,1.15,1,-.05],[-0.75,-3.4,1,.95,.04],
       [0.55,-3.4,1.1,1,-.04],[1.75,-3.35,1,.95,.06],[-4.45,-1.15,1,.95,1.57],
       [-4.5,0.25,1.05,.95,1.57],[4.45,-1.15,1,.95,-1.57],[4.5,0.3,1.05,.95,-1.57],
-      [-4.4,3.35,1.05,.95,.5],[4.4,3.35,1.05,.95,-.5],[-2.15,3.6,.95,.9,.12],
+      [-4.4,3.35,1.05,.95,.5],[4.4,3.35,1.05,.95,-.5],
       [2.2,3.6,.95,.9,-.12],[-3.25,-3.0,1.5,2.1,.22],[3.3,-3.05,.95,.95,-.18],
       [-2.7,2.45,1.05,.6,.35],[-2.7,-0.95,1.05,.6,1.57],[2.75,-0.95,1.05,.6,-1.57]
     ];
@@ -1177,7 +1179,7 @@
     });
     /* pines as ink dots */
     ctx.fillStyle = 'rgba(38,84,62,.85)';
-    [[-4.7,-2.6],[2.75,-3.75],[-4.75,1.5],[4.75,1.55],[-3.6,3.75],
+    [[-4.7,-2.6],[2.75,-3.75],[-4.75,1.5],[4.75,1.55],[-4.77,4.28],
      [3.65,3.8],[-1.55,-1.15],[1.6,-1.2]].forEach(function(pt){
       ctx.beginPath(); ctx.arc(X(pt[0]), Z(pt[1]), 9, 0, 6.29); ctx.fill();
       ctx.beginPath(); ctx.arc(X(pt[0]), Z(pt[1]), 16, 0, 6.29);
@@ -1225,9 +1227,9 @@
         '  float d = diag + (n - 0.5) * 0.17;',
         '  float sweep = mix(-0.1, 1.18, uDraw);',
         '  float reveal = 1.0 - smoothstep(sweep - 0.055, sweep + 0.015, d);',
-        '  float sweepOn = smoothstep(0.01, 0.1, uDraw) * (1.0 - smoothstep(0.93, 1.0, uDraw));',
-        '  float meniscus = exp(-pow((d - sweep) * 26.0, 2.0)) * sweepOn;',
-        '  float goldEdge = exp(-pow((d - sweep - 0.014) * 44.0, 2.0)) * sweepOn;',
+        '  float inkActive = smoothstep(0.01, 0.1, uDraw) * (1.0 - smoothstep(0.93, 1.0, uDraw));',
+        '  float meniscus = exp(-pow((d - sweep) * 26.0, 2.0)) * inkActive;',
+        '  float goldEdge = exp(-pow((d - sweep - 0.014) * 44.0, 2.0)) * inkActive;',
         '  vec3 col = mix(tex.rgb, vec3(0.16, 0.15, 0.2), meniscus * 0.38);',
         '  col += vec3(0.98, 0.78, 0.42) * goldEdge * 0.55;',
         '  float a = tex.a * reveal * uFade;',
@@ -1540,11 +1542,10 @@
   /* front corners */
   house(-4.4, 3.35, 1.05, 1.45, 0.95, walls[6], roofs[4], 0.5, distDelay(-4.4, 3.35));
   house(4.4, 3.35, 1.05, 1.6, 0.95, walls[0], roofs[1], -0.5, distDelay(4.4, 3.35));
-  house(-2.15, 3.6, 0.95, 1.25, 0.9, walls[1], roofs[2], 0.12, distDelay(-2.15, 3.6));
   house(2.2, 3.6, 0.95, 1.35, 0.9, walls[3], roofs[0], -0.12, distDelay(2.2, 3.6));
 
   /* church with spire, back-left */
-  (function church(){
+  var palaceLight; (function church(){
     var grp = new THREE.Group();
     var nave = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 2.1),
       [facadeMats('#f6ecd8', 3, 2, false), facadeMats('#f6ecd8', 3, 2, false),
@@ -1567,7 +1568,38 @@
     crossH.position.set(0, 4.28, 1.25);
     var rose = glowSprite(0xffd98c, 0.85, 0.75);
     rose.position.set(0, 1.72, 1.63);
-    grp.add(nave, roof, tower, spire, spireSnow, crossV, crossH, rose);
+
+    grp.add(nave,roof,tower,spire,spireSnow,rose);
+    function palacePart(x,y,z,rt,rb,h,color,shine){
+      let m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),shine?new THREE.MeshBasicMaterial({color,toneMapped:false}):std(color,.56,.15));
+      m.position.set(x,y,z);grp.add(m);return m
+    }
+    for(let [x,z,r,h] of [[0,-.22,.52,3.48],[-.77,.68,.315,2.37],[.77,.68,.315,2.37],[-.65,-.69,.26,2.85],[.65,-.69,.26,2.85]]){
+      palacePart(x,h*.5,z,r,r*1.06,h,0xffe1b4);
+      for(let y of [h-.76,h-.08,h])palacePart(x,y,z,r*1.18,r*1.18,.074,y===h?0xfffaff:0xcc8843);
+      let height=r*2.92;
+      palacePart(x,h+height/2,z,.015,r*1.32,height,x===0?0x174773:0x235a79);
+      palacePart(x,h+height*.8,z,.012,r*.58,height*.44,0xf4fbff);
+      palacePart(x,h+height+.12,z,.013,.021,.29,0xefbd69,true);
+      trim(grp,a=>{
+        for(let j=0;j<12;j++){
+          let v=j*Math.PI/6,dx=Math.cos(v),dz=Math.sin(v);
+          a('box',0xffedcd,x+dx*r,h+.094,z+dz*r,.105,.17,.107);
+          for(let k=0;k<2;k++){
+            let xx=x+dx*r*1.035,zz=z+dz*r*1.035;
+            a('ball',0x694339,xx,h-.4-k*.77,zz,.135,.428,.135);
+            a('lit',0xffd27b,xx+dx*.019,h-.4-k*.77,zz+dz*.019,.117,.342,.117)
+          }
+          a('lit',0xffdc82,x+dx*r*1.18,h-.077,z+dz*r*1.18,.057,.057,.057)
+        }
+        a('ball',0xffc65a,x,h+height+.254,z,.107,.108,.108);
+        a('box',0xd22438,x+.143,h+height+.135,z,.28,.137,.032,.11)
+      });
+      let sparkle=glowSprite(0xffbe56,.86,.58);sparkle.position.set(x,h-.35,z+r);grp.add(sparkle)
+    }
+    let crown=new THREE.Mesh(new THREE.OctahedronGeometry(.14),new THREE.MeshBasicMaterial({color:0xffdd78}));crown.position.set(0,4.1,1.25);grp.add(crown);
+    palaceLight=new THREE.PointLight(0xffad44,0,4);palaceLight.position.set(0,2.8,1.95);grp.add(palaceLight);
+
     grp.position.set(-3.25, GROUND_Y, -3.0);
     grp.rotation.y = 0.22;
     city.add(grp);
@@ -1681,7 +1713,7 @@
     return grp;
   }
   [[-4.7,-2.6,1.1],[2.75,-3.75,1.0],
-   [-4.75,1.5,0.95],[4.75,1.55,1.0],[-3.6,3.75,0.9],[3.65,3.8,0.95],
+   [-4.75,1.5,0.95],[4.75,1.55,1.0],[-4.77,4.28,.49],[3.65,3.8,0.95],
    [-1.55,-1.15,0.8],[1.6,-1.2,0.85]
   ].forEach(function(p){ pine(p[0], p[1], p[2]); });
 
@@ -2177,7 +2209,24 @@
       var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.35, 8),
         new THREE.MeshStandardMaterial({ color:0xd9b26a, roughness:0.3, metalness:0.8 }));
       rod.position.y = 0.45;
-      horse.add(body, head, saddle, rod);
+      horse.add(body,head,saddle,rod);horse.scale.setScalar(1.19);rod.scale.y=1/1.19;rod.position.y/=1.19;
+      trim(horse,a=>{
+        const fur=horseColors[i],kind=i%3;
+        a('ball',fur,.24,.163,0,.295,.28,.264);
+        a('ball',0xffeed2,.35,.137,0,.134,.107,.14);
+        a('ball',0x492829,.418,.158,0,.043,.044,.049);
+        a('ball',0xfff7de,-.245,.054,0,.122,.128,.121);
+        for(let d of [-1,1]){
+          a('ball',0x291f29,.318,.20,d*.102,.045,.052,.048);
+          a('ball',0xff9092,.286,.145,d*.126,.052,.032,.017);
+          a('ball',fur,.195,kind===0?.355:.284,d*.083,kind===0?.078:.114,kind===0?.255:.132,.073,kind===0?.19:0);
+          a('ball',0xffb7a5,.214,kind===0?.361:.291,d*.104,.052,kind===0?.19:.066,.048);
+          for(let x of [-.143,.14])a('ball',fur,x,-.102,d*.064,.091,.178,.072,x*.96);
+          if(kind===2){a('box',0x865432,.16,.352,d*.087,.029,.21,.031,.22);a('box',0x865432,.112,.392,d*.087,.104,.025,.03,-.6)}
+        }
+        a('ball',0xdc2940,.144,.066,0,.077,.154,.258);
+        a('lit',0xffca64,.182,.012,.118,.058,.058,.058)
+      });
       horse.position.set(Math.cos(a) * 0.78, 0.62, Math.sin(a) * 0.78);
       horse.rotation.y = -a - Math.PI / 2;
       horse.userData.ph = i * 1.05;
@@ -2224,15 +2273,15 @@
 
   /* little train circling the town */
   var trackGroup=new THREE.Group();city.add(trackGroup);
-  var route=new THREE.CatmullRomCurve3([[5.54,0],[5.54,3.42],[5.32,4.12],[4.58,4.53],[0,4.53],[-4.58,4.53],[-5.32,4.12],[-5.54,3.42],[-5.54,0],[-5.54,-3.42],[-5.32,-4.12],[-4.58,-4.53],[0,-4.53],[4.58,-4.53],[5.32,-4.12],[5.54,-3.42]].map(([x,z])=>new THREE.Vector3(x,0,z)),true,'catmullrom',.21);
+  var route=new THREE.CatmullRomCurve3(Array.from({length:144},(_,i)=>{let t=i*Math.PI/72;return new THREE.Vector3(8.44*Math.cos(t),0,7.22*Math.sin(t))}),true);
   route.arcLengthDivisions=1024;
   (function track(){
     for(let shift of [-.098,.098]){
       let pts=Array.from({length:240},(_,i)=>{let t=i/240,p=route.getPointAt(t),d=route.getTangentAt(t);p.x+=shift*d.z;p.z-=shift*d.x;return p});
-      let rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),320,.023,6,true),std(0x737781,.4,.47));rail.position.y=GROUND_Y+.066;trackGroup.add(rail)
+      let rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),320,.023,6,true),new THREE.MeshBasicMaterial({color:0xffdf8c,toneMapped:false}));rail.position.y=GROUND_Y+.066;trackGroup.add(rail)
     }
     var sleeperGeo = new THREE.BoxGeometry(0.34, 0.045, 0.13);
-    var sleeperMat = std(0x6b4a33, 0.9);
+    var sleeperMat = std(0xc99759, .5,.4);
     var sleepers=new THREE.InstancedMesh(sleeperGeo,sleeperMat,132);
     var m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(1,1,1);
     for(let j=0;j<132;j++){
@@ -2337,6 +2386,110 @@
     out.rotation.y = Math.atan2(-dz, dx);
   }
 
+
+  const planet=new THREE.Group();bookGroup.add(planet);
+  const globe=new THREE.Mesh(new THREE.SphereGeometry(5.05,96,56,0,Math.PI*2,Math.PI*.5,Math.PI*.5),
+    new THREE.ShaderMaterial({uniforms:{time:{value:0}},vertexShader:'varying vec3 v; varying vec3 n; varying vec3 eye; void main(){v=position;n=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);eye=-q.xyz;gl_Position=projectionMatrix*q;}',
+    fragmentShader:`varying vec3 v;varying vec3 n;varying vec3 eye;uniform float time;
+    void main(){vec3 p=normalize(v);float u=atan(p.z,p.x);float y=-p.y;float w=y+.043*sin(5.*u+time)+.023*cos(9.*u-y*12.);
+    float rim=pow(1.-max(0.,dot(normalize(eye),normalize(n))),2.);
+    vec3 c=mix(vec3(.055,.14,.3),vec3(.10,.58,.62),.45+.35*sin(w*17.)+.18*cos(w*37.));
+    c+=vec3(.35,.27,.13)*pow(abs(cos(w*28.)),96.);c+=vec3(.24,.54,.55)*rim;
+    gl_FragColor=vec4(c,1.);}`}));
+  planet.position.y=-.19;planet.add(globe);
+  function ring(parent,r,y,thin,col,aspect){
+    let m=new THREE.Mesh(new THREE.TorusGeometry(r,thin,7,160),new THREE.MeshBasicMaterial({color:col,toneMapped:false}));
+    m.rotation.x=Math.PI/2;m.scale.y=aspect;m.position.y=y;parent.add(m)
+  }
+  ring(planet,5.06,0,.053,0xffdf95,1);
+  ring(trackGroup,8.79,.21,.012,0xffce78,.857);
+  ring(trackGroup,8.07,.17,.015,0xfff2ba,.85);
+  trim(trackGroup,a=>{
+    for(let i=0;i<192;i++){
+      let t=i*Math.PI/96,r=8.8+.14*Math.sin(t*12),x=r*Math.cos(t),z=r*.857*Math.sin(t);
+      a('lit',i%3?0xffdc85:0xfff7d9,x,.23,z,.05,.05,.05);
+      if(i%8===0)for(let d of [-1,1])a('box',0xffe68e,x,.23,z,.043,.31,.041,d*.78)
+    }
+  });
+  let sled=new THREE.Group();scene.add(sled);
+  function cord(parent,pts,col,r){
+    let c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));
+    let o=new THREE.Mesh(new THREE.TubeGeometry(c,24,r,6,false),new THREE.MeshBasicMaterial({color:col}));parent.add(o)
+  }
+  for(let d of [-1,1]){
+    cord(sled,[[-1.49,-.32,d*.27],[-.99,-.36,d*.27],[-.03,-.36,d*.27],[.28,-.25,d*.27],[.29,-.08,d*.27],[.18,-.105,d*.27]],0xffd678,.037);
+    cord(sled,[[-.29,.46,d*.17],[.46,.04,d*.18],[1.16,.25,d*.17],[2.34,.43,d*.14]],0xffcc65,.015)
+  }
+  trim(sled,a=>{
+    let red=0xcb1233,white=0xfff8ea,gold=0xffcb52;
+    a('box',red,-.66,-.04,0,1.49,.34,.65);
+    a('box',red,-1.36,.21,0,.155,.73,.695,.15);
+    a('box',gold,-.66,-.19,0,1.51,.069,.69);
+    for(let d of [-1,1]){
+      a('box',gold,-.67,.135,d*.334,1.47,.051,.053);
+      for(let x of [-1.19,-.17])a('box',gold,x,-.245,d*.265,.052,.23,.047,.32);
+      for(let x of [-1.19,-.91,-.63,-.35])a('lit',gold,x,-.026,d*.335,.064,.063,.059)
+    }
+    a('ball',0x996032,-1.063,.415,0,.706,.707,.588);
+    a('box',0x176044,-1.147,.779,0,.362,.272,.342,-.2);a('box',gold,-1.147,.779,0,.077,.29,.352,-.2);
+    a('ball',red,-.453,.404,0,.659,.762,.644);
+    a('ball',0x392a2b,-.453,.301,0,.67,.153,.653);
+    a('ball',white,-.398,.812,0,.621,.62,.591);
+    a('ball',0xffbb8c,-.302,.864,.126,.504,.44,.395);
+    for(let i=0;i<7;i++)a('ball',white,-.32+.058*(i-3),.63+.013*(i-3)**2,.29,.17,.21,.195);
+    for(let x of [-.359,-.203])a('ball',0x221b2e,x,.905,.311,.042,.054,.041);
+    a('ball',0xf6896c,-.272,.827,.354,.099,.096,.099);
+    a('fir',red,-.529,1.25,0,.636,.624,.58,.44);
+    a('ball',white,-.427,1.069,0,.706,.147,.607);
+    a('ball',white,-.69,1.523,0,.186,.186,.186);
+    a('ball',red,-.083,.528,.233,.219,.503,.212,-.81);
+    a('ball',white,.061,.673,.255,.207,.121,.214,-.79);
+    a('ball',0x13634b,.118,.744,.257,.17,.218,.181,-.55);
+  });
+  let deerLegs=[];
+  for(let k=0;k<2;k++){
+    let deer=new THREE.Group();deer.position.set(.87+k*1.24,.08+k*.14,0);sled.add(deer);
+    trim(deer,a=>{
+      const fur=0xbb7035;
+      a('ball',fur,0,0,0,.824,.437,.36);a('ball',fur,.29,.19,0,.259,.576,.261,-.45);
+      a('ball',fur,.428,.427,0,.422,.38,.328);
+      a('ball',0xffdfb4,.602,.378,0,.254,.17,.236);
+      a('lit',0xff3735,.728,.421,0,.121,.117,.119);
+      a('ball',0xfff5d7,-.405,.086,0,.175,.121,.141,.54);
+      a('ball',0xc01a26,.352,.276,0,.351,.112,.339,-.42);
+      for(let d of [-1,1]){
+        a('ball',0x191822,.52,.475,.144*d,.059,.062,.059);
+        a('ball',fur,.247,.524,.123*d,.169,.082,.088,-.48);
+        a('box',0x744728,.307,.72,.084*d,.041,.407,.041,.47);
+        a('box',0x744728,.339,.778,.084*d,.164,.04,.042,.86);
+        a('box',0x744728,.209,.731,.084*d,.169,.042,.04,-.43)
+      }
+    });
+    for(let d of [-1,1])for(let b of [-1,1]){
+      let leg=new THREE.Group();deer.add(leg);leg.position.set(d*.24,-.086,b*.096);deerLegs.push([leg,d,b,k]);
+      trim(leg,a=>{a('box',0xae6236,0,-.173,0,.064,.362,.076);a('box',0x472d22,.024,-.36,0,.13,.084,.088)})
+    }
+  }
+  let trail=new THREE.Group();sled.add(trail);
+  trim(trail,a=>{for(let i=0;i<98;i++){
+    let f=i/98,r=.01+Math.random()*.061*(1-f);
+    a('lit',i%3?0xffdf87:0xfffffc,-1.4-f*3.1,.06+.19*Math.sin(f*5)+rand(-.36,.36)*f,rand(-.23,.23),r,r,r)
+  }});
+  let flyingTime=0;
+  function magic(t,dt){
+    let fx=clamp((openT-.46)/.38,0,1);
+    planet.visible=fx>0;planet.scale.setScalar(Math.max(.001,fx));globe.material.uniforms.time.value=t*.23;
+    palaceLight.intensity=clamp((openT-.72)*6,0,1)*(3+.34*Math.sin(2*t));
+    magicCircle.visible=openT<.6;
+    sled.visible=openT>.89;
+    if(!sled.visible)flyingTime=0;else if(!reduced)flyingTime+=dt;
+    let a=flyingTime*.205-.47;
+    sled.position.set(6.35*Math.sin(a),6.66+.31*Math.sin(a*3),-1.95*Math.cos(a));
+    sled.rotation.y=-Math.atan2(1.95*Math.sin(a),6.35*Math.cos(a));sled.rotation.z=.105*Math.cos(a*3);
+    sled.scale.setScalar(Math.max(.001,clamp((openT-.89)/.11,0,1))*.88);
+    for(let [leg,d,b,k] of deerLegs)leg.rotation.z=d*.6+.48*Math.sin(5*flyingTime+b*1.7+k+d);
+    trail.rotation.z=Math.sin(t*2)*.04;
+  }
   /* ================= miniature people ================= */
   var coatColors = [0x9c4450, 0x46685a, 0xbd9a66, 0x5f6d8c, 0xb08a7c, 0x6d6478,
     0x55767e, 0xa96a58, 0x7c8a68, 0xe2d4b8];
@@ -2725,25 +2878,26 @@
   /* Chapter tour: authored waypoints, focal-length + mood morphing,
      instant handoff to free orbit on drag, resumes after idle. */
   var TOUR = [
-    { name:'广场 · 圣诞树', az:-0.05, pol:0.92, rad:0, target:[0,1.05,-0.15], fov:1.0, ap:0.35,
+    { name:'广场 · 圣诞树', az:-0.05, pol:1.12, rad:0, target:[0,.44,-0.15], fov:1.0, ap:0.35,
       mood:{ hemi:0.58, moon:1.12, warm:0.26, fog:0.0082, exp:1.0 } },
     { name:'集市 · 热红酒', az:0.26, pol:1.17, rad:8.6, target:[-1.45,0.85,2.45], fov:0.86, ap:0.8,
       mood:{ hemi:0.5, moon:0.95, warm:0.42, fog:0.0095, exp:1.03 } },
     { name:'冰河 · 拱桥', az:-0.48, pol:1.1, rad:11.2, target:[0.9,0.45,1.75], fov:0.88, ap:0.72,
       mood:{ hemi:0.66, moon:1.3, warm:0.16, fog:0.0072, exp:0.98 } },
     { name:'广州塔 · 珠江夜色', az:.52,pol:1.31,rad:11.2,target:[3.58,3.6,-2.86],fov:.95,ap:.6,mood:{hemi:.52,moon:1.04,warm:.31,fog:.007,exp:1.0}},
-    { name:'旋转木马', az:0.85, pol:1.0, rad:10.6, target:[-3.0,0.95,2.5], fov:0.84, ap:0.85,
+    { name:'动物旋转木马', az:.06, pol:1.46, rad:4.95, target:[-3.05,1.04,2.95], fov:0.8, ap:0.85,
       mood:{ hemi:0.52, moon:1.0, warm:0.38, fog:0.009, exp:1.02 } },
+    { name:'星光宫殿',az:-.57,pol:1.21,rad:10.1,target:[-3,2.75,-2.4],fov:.87,ap:.61,mood:{hemi:.56,moon:1.13,warm:.41,fog:.008,exp:1}},
     { name:'信件 · 树顶的星', az:0.16, pol:0.8, rad:12.4, target:[0.65,2.35,1.1], fov:0.8, ap:0.9,
       mood:{ hemi:0.48, moon:0.92, warm:0.46, fog:0.01, exp:1.05 } }
   ];
   var tour = { active:false, idx:0, segT:0, from:null, to:null };
-  var TRAVEL = 4.6, SEG = 7.4;
+  var TRAVEL = 4.6, SEG = 8.6;
   function tourWaypoint(i){
     var c = TOUR[i];
     var scale = clamp(baseRadius() / 16.4, 1, 1.42);
     return { name:c.name, az:c.az, pol:c.pol,
-      rad:(c.rad || Math.max(baseRadius()-2,innerWidth<=720?13.3*innerHeight/innerWidth:18.5)) * (c.rad ? scale : 1),
+      rad:(c.rad || Math.max(baseRadius()-2,innerWidth<=720?17.3*innerHeight/innerWidth:22.5)) * (c.rad ? scale : 1),
       target:new THREE.Vector3(c.target[0], c.target[1], c.target[2]),
       fov:c.fov, ap:c.ap, mood:c.mood };
   }
@@ -2865,7 +3019,7 @@
       openBtn.hidden = true; blessingBtn.hidden = true;
     } else {
       hintLine.innerHTML = '小镇活起来了，<b>' + escHtml(displayName()) + '</b>';
-      hintSub.textContent = '拖 动 环 绕 · 静 置 巡 游 · 点 信 件 / 树 顶 的 星';
+      hintSub.textContent = '拖动环绕　·　轻点信件或星星';
       openBtn.hidden = true;
       blessingBtn.hidden = $('blessingCard').classList.contains('show');
     }
@@ -2890,7 +3044,7 @@
     Music.flip();
     phase = 'opening';
     openBook._stage = -1;
-    cam.gAz = -0.05; cam.gPol = 0.88; cam.gRad = Math.max(13, baseRadius() - 3.2);
+    cam.gAz=-.05;cam.gPol=1.12;cam.gRad=tourWaypoint(0).rad;
     cam.gTarget.set(0, 0.5, 0);
     lastInteract = performance.now();
     fireBurst(new THREE.Vector3(0, 1.2, 0));
@@ -2981,7 +3135,7 @@
     if (pointers.size === 2){
       var pts = Array.from(pointers.values());
       var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchDist > 0) cam.gRad = clamp(cam.gRad * pinchDist / Math.max(20, d), 10.5, 27);
+      if (pinchDist > 0) cam.gRad = clamp(cam.gRad * pinchDist / Math.max(20, d), 4.2, Math.max(32,tourWaypoint(0).rad+3));
       pinchDist = d;
       if (tour.active) stopTour(true);
       return;
@@ -3019,7 +3173,7 @@
   renderer.domElement.addEventListener('wheel', function(ev){
     ev.preventDefault();
     if (tour.active) stopTour(true);
-    cam.gRad = clamp(cam.gRad + ev.deltaY * 0.02, 10.5, 27);
+    cam.gRad = clamp(cam.gRad + ev.deltaY * 0.02, 4.2, Math.max(32,tourWaypoint(0).rad+3));
     lastInteract = performance.now();
   }, { passive:false });
 
@@ -3047,8 +3201,8 @@
     if(state.mode==='client'){camera.clearViewOffset();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();return}
     camera.setViewOffset(innerWidth,innerHeight,innerWidth<=720?0:207,innerWidth<=720?innerHeight*.222:0,innerWidth,innerHeight);
   }
-  function makerTarget(){framing();cam.gTarget.set(0,.85,0);
-    cam.gRad=innerWidth<=720?Math.max(27,14.5*innerHeight/innerWidth):Math.max(19.5,17*innerHeight/(innerWidth-420));
+  function makerTarget(){framing();cam.gTarget.set(0,.44,0);
+    cam.gRad=innerWidth<=720?Math.max(32,17.9*innerHeight/innerWidth):Math.max(23,21.2*innerHeight/(innerWidth-420));
 
   }
   function showMaker(){
@@ -3136,7 +3290,7 @@
     makerEl.scrollTop=0;if(i===2)schedulePoster();
   };
   document.querySelectorAll('.steps button').forEach((el,i)=>el.onclick=()=>pageTo(i));pageTo(0);
-  var groups=[['looks','look',looks.map(a=>a[0])],['weather','snow',['静夜','轻雪','纷飞']],['shots','shot',['全景','集市','冰桥','广州塔']]];
+  var groups=[['looks','look',looks.map(a=>a[0])],['weather','snow',['静夜','轻雪','纷飞']],['shots','shot',['全景','集市','冰桥','广州塔','动物木马','星光宫殿']]];
   groups.forEach(([id,key,labels])=>labels.forEach((label,i)=>{
     let btn=document.createElement('button');btn.textContent=label;
     if(id==='looks'){btn.style.setProperty('--a',looks[i][1]);btn.style.setProperty('--b',looks[i][2])}
@@ -3144,7 +3298,7 @@
   }));
   function viewShot(){
     makerTarget();let a=TOUR[state.shot];cam.gAz=a.az;cam.gPol=a.pol;
-    if(state.shot){cam.gRad=state.shot===3?(innerWidth<=720?18.5:Math.max(11.7,cam.gRad*.61)):cam.gRad*(state.shot===1?.48:.56);cam.gTarget.fromArray(a.target)}
+    if(state.shot){cam.gRad=state.shot===4?(innerWidth<=720?7.8:4.8):state.shot===5?(innerWidth<=720?17:10.4):state.shot===3?(innerWidth<=720?18.5:Math.max(11.7,cam.gRad*.61)):cam.gRad*(state.shot===1?.48:.56);cam.gTarget.fromArray(a.target)}
   }
   $('offline').onclick=function(){
     let html=original.replace('__CARD_DATA__',()=>encodeURIComponent(linkParams()).replace(/'/g,'%27'));
@@ -3231,13 +3385,13 @@
     var W = canvas.width, H = canvas.height, u = W / 1080;
     var saved = { az:cam.az, pol:cam.pol, rad:cam.rad,
       target:cam.target.clone(), aspect:camera.aspect };
-    var wasPhase = phase, wasOpenT = openT;
+    var wasPhase = phase, wasOpenT = openT;let savedFlight=flyingTime;
     if (openT < 1){ cityState(1); }
-    let shot=TOUR[state.shot];cam.az=shot.az;cam.pol=shot.pol;cam.rad=state.shot===3?16:state.shot?18:27.5;
+    flyingTime=1.4;magic(elapsed,0);trainCars.forEach((car,i)=>trainPose(1.65-i*.119,car));let shot=TOUR[state.shot];cam.az=shot.az;cam.pol=shot.pol;cam.rad=state.shot===3?16:state.shot===4?9:state.shot?18:34;
     camera.clearViewOffset();
     var oldSize=renderer.getSize(new THREE.Vector2()),oldRatio=renderer.getPixelRatio();
     renderer.setPixelRatio(1);renderer.setSize(W,H,false);
-    cam.target.set(0,-2.6,0);if(state.shot){cam.target.fromArray(shot.target);cam.target.y-=state.shot===3?1.95:2.6}
+    cam.target.set(0,-2.6,0);if(state.shot){cam.target.fromArray(shot.target);cam.target.y-=state.shot===4?1:state.shot===3?1.95:2.6}
     var savedFov = camera.fov;
     camera.fov = 46;
     camera.aspect = W / H;
@@ -3256,7 +3410,7 @@
     camera.aspect = saved.aspect;
     camera.updateProjectionMatrix();
     if (wasOpenT < 1) cityState(wasOpenT);
-    phase = wasPhase; openT = wasOpenT;
+    phase = wasPhase; openT = wasOpenT;flyingTime=savedFlight;magic(elapsed,0);trainCars.forEach((car,i)=>trainPose(trainAngle-i*.119,car));
 
     var top = ctx.createLinearGradient(0, 0, 0, H * 0.3);
     top.addColorStop(0, 'rgba(8,11,38,.72)'); top.addColorStop(1, 'rgba(8,11,38,0)');
@@ -3399,8 +3553,8 @@
       openT = Math.min(1, openT + rawDt / (reduced ? 2.2 : 8.8));
       cityState(openT);
       if (state.mode === 'client'){
-        var stage = openT < 0.16 ? 0 : openT < 0.4 ? 1 : openT < 0.54 ? 2
-          : openT < 0.76 ? 3 : 4;
+        var stage = openT < 0.16 ? 0 : openT < 0.46 ? 1 : openT < 0.70 ? 2
+          : openT < 0.84 ? 3 : openT < 0.90 ? 4 : 5;
         if (stage !== openBook._stage){
           openBook._stage = stage;
           if (stage === 1){
@@ -3408,13 +3562,14 @@
               setTimeout(function(){ Music.flip(); }, ms);
             });
           } else if (stage === 2) Music.flip();
-          else if (stage === 3 || stage === 4) Music.rise();
+          else if (stage === 3) Music.rise();
           hintLine.innerHTML = [
-            '一本悬浮的书，正在为你翻开……',
-            '这一年，哗啦啦翻过去……',
-            '停在这一页，墨迹先勾出小镇的轮廓……',
-            '屋舍像折纸一样，一栋栋立起来……',
-            '金色波前扫过，灯一盏盏亮起来……'
+            '当这一年这本书轻轻展开',
+            '一整颗圣诞星球，悄然苏醒',
+            '童话宫殿亮起灯光',
+            '圣诞列车穿越星环',
+            '旋转木马载着可爱的小动物',
+            '圣诞老人驾着雪橇驶过璀璨星空'
           ][stage];
         }
         var showChapter = openT > 0.4 && openT < 0.66;
@@ -3453,14 +3608,14 @@
       c.position.x = Math.cos(c.userData.ang) * c.userData.rad;
       c.position.z = Math.sin(c.userData.ang) * c.userData.rad;
     });
-    islets.forEach(function(isle){
+    islets.forEach(function(isle){isle.visible=openT<.52;
       var u = isle.userData;
       u.ang += dt * u.speed;
       isle.position.set(Math.cos(u.ang) * u.rad,
         u.y + Math.sin(t * 0.5 + u.bob) * 0.4, Math.sin(u.ang) * u.rad);
       isle.rotation.y += dt * 0.02;
     });
-    floatBooks.forEach(function(fb){
+    floatBooks.forEach(function(fb){fb.visible=openT<.52;
       var u = fb.userData;
       u.ang += dt * u.speed;
       fb.position.set(Math.cos(u.ang) * u.rad,
@@ -3482,16 +3637,17 @@
       m.opacity = (0.42 + Math.sin(t * 6.5 + i * 1.7) * 0.07) * (0.1 + 0.9 * detailF);
     });
 
+    magic(t,Math.min(.15,rawDt));
     /* carousel */
-    carouselSpin.rotation.y += dt * 0.42 * aliveF;
+    carouselSpin.rotation.y += Math.min(.15,rawDt) * 0.52 * aliveF;
     carouselSpin.children.forEach(function(horse){
       horse.position.y = 0.62 + Math.sin(t * 3.1 + horse.userData.ph) * 0.09 * aliveF;
     });
 
     /* train */
-    trainAngle += dt * 0.105 * aliveF;
+    trainAngle += Math.min(.15,rawDt) * 0.16 * aliveF;
     trainCars.forEach(function(car, i){
-      trainPose(trainAngle - i * 0.148, car);
+      trainPose(trainAngle - i * 0.119, car);
     });
     if (train.visible){
       var loco = trainCars[0];
@@ -3661,7 +3817,7 @@
     camera.aspect = window.innerWidth / window.innerHeight;
     fitFov();
     renderer.setSize(window.innerWidth, window.innerHeight);
-    if (phase === 'closed') cam.gRad = baseRadius() * 0.74;
+    if (phase === 'closed') cam.gRad = baseRadius() * 0.74;else if(state.mode==='client'&&tour.active){tour.to=tourWaypoint(tour.idx)}
     if (state.mode === 'maker') viewShot();
   });
 
