@@ -284,7 +284,7 @@
 #caption{position:fixed;left:0;width:calc(100% - 414px);bottom:4vh;text-align:center;pointer-events:none;color:#ffe6af;text-shadow:0 2px 8px #000;z-index:14}
 #caption span,#caption small{font:10px Georgia;letter-spacing:.28em}#caption strong{display:block;font:26px var(--serif);letter-spacing:.24em;margin:6px 0}#caption small{color:#fff9}
 @media(max-width:720px){#caption{display:none}#maker{padding:0 16px 18px}#brand h1{font-size:14px;letter-spacing:0}#brand p{letter-spacing:.18em}#tabs button{padding:7px 10px}.steps{padding:9px 0}#looks button{height:58px}}
-</style>
+#shots{grid-template-columns:repeat(4,1fr)}</style>
 </head>
 <body>
 <div id="world" aria-label="悬浮在星空中的圣诞小世界，可拖动环绕观看"></div>
@@ -1145,6 +1145,7 @@
     ctx.fillStyle = '#9c3542';
     ctx.save(); ctx.translate(X(0), Z(-0.15)); ctx.rotate(Math.PI / 4);
     ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+    ctx.strokeStyle=ink;for(let rr of [.32,.58,.79]){ctx.beginPath();ctx.arc(X(4.53),Z(-3.05),S(rr),0,6.29);ctx.stroke()}
     /* building footprints with pen hatching */
     var foot = [
       [-4.35,-3.25,1.05,.95,.1],[-1.95,-3.35,1.15,1,-.05],[-0.75,-3.4,1,.95,.04],
@@ -1176,7 +1177,7 @@
     });
     /* pines as ink dots */
     ctx.fillStyle = 'rgba(38,84,62,.85)';
-    [[-4.7,-2.6],[2.75,-3.75],[4.75,-2.5],[-4.75,1.5],[4.75,1.55],[-3.6,3.75],
+    [[-4.7,-2.6],[2.75,-3.75],[-4.75,1.5],[4.75,1.55],[-3.6,3.75],
      [3.65,3.8],[-1.55,-1.15],[1.6,-1.2]].forEach(function(pt){
       ctx.beginPath(); ctx.arc(X(pt[0]), Z(pt[1]), 9, 0, 6.29); ctx.fill();
       ctx.beginPath(); ctx.arc(X(pt[0]), Z(pt[1]), 16, 0, 6.29);
@@ -1614,6 +1615,43 @@
   })();
 
   /* pine trees + snowmen + gifts */
+
+  var beacon;
+  (function cantonTower(){
+    let tower=new THREE.Group(),tau=Math.PI*2,up=new THREE.Vector3(0,1,0);
+    tower.position.set(4.53,GROUND_Y,-3.05);city.add(tower);registerRise(tower,.32,'grow');
+    function drum(y,rt,rb,h,color,lit=false){
+      let m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,48),lit?new THREE.MeshBasicMaterial({color,toneMapped:false}):std(color,.45,.23));
+      m.position.y=y;tower.add(m);return m
+    }
+    drum(.105,.77,.82,.21,0x334661);drum(.219,.78,.78,.035,0xffd88b,true);drum(.27,.71,.75,.075,0xf2f7ff);
+    drum(2.78,.126,.187,5.02,0x23344c);
+    const rods=[],bulbs=[],palette=[0xffbc5d,0xff5362,0xff5598,0xb377ff,0x626bff,0x28caff,0x73ffec,0xffdb91];
+    function point(t,a){let r=Math.hypot(.68*(1-t)-.448*t,.275*t);
+      return new THREE.Vector3(r*Math.cos(a),.27+5.04*t,.89*r*Math.sin(a))}
+    function tube(a,b,r,col){let v=b.clone().sub(a);rods.push([a.clone().lerp(b,.5),new THREE.Quaternion().setFromUnitVectors(up,v.clone().normalize()),new THREE.Vector3(r,v.length()+.004,r),col])}
+    for(let j=0;j<=44;j++){
+      let t=j/44,c=new THREE.Color(palette[Math.floor(t*7)]).lerp(new THREE.Color(palette[Math.min(7,Math.floor(t*7)+1)]),t*7%1);
+      for(let i=0;i<24;i++){
+        let a=i*tau/24;
+        tube(point(t,a),point(t,a+tau/24),j%4===0?.012:.006,c.clone().multiplyScalar(.72));
+        if(j<44&&i%2===0)for(let sign of [-1,1]){
+          function path(k){return point(k,a+sign*Math.atan2(.275*k,.68-1.128*k))}
+          tube(path(t),path((j+1)/44),sign===1?.015:.009,sign===1?c.clone().lerp(new THREE.Color(0xfff5d0),.25):c)
+        }
+      }
+    }
+    let mesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,5),new THREE.MeshBasicMaterial({toneMapped:false}),rods.length);
+    rods.forEach(([p,q,v,c],i)=>{mesh.setMatrixAt(i,new THREE.Matrix4().compose(p,q,v));mesh.setColorAt(i,c)});tower.add(mesh);
+    for(let i=0;i<5;i++){let r=.36+i*.021;drum(4.83+i*.102,r,r,.086,0x224367);drum(4.88+i*.102,r+.009,r+.009,.018,0xffeab1,true)}
+    drum(5.34,.48,.51,.09,0xc6d4e2);drum(5.4,.43,.49,.045,0xffd595,true);
+    trim(tower,a=>{for(let i=0;i<16;i++){let t=tau*i/16;a('ball',0xe7faff,.455*Math.cos(t),5.47+.046*Math.cos(t),.455*Math.sin(t),.103,.112,.103)}});
+    drum(5.58,.14,.25,.33,0xe3e7ee);drum(5.98,.062,.105,.68,0xcbd7ef);
+    for(let j=0;j<4;j++)drum(5.78+.14*j,.115-j*.011,.115-j*.011,.044,0xff7645,true);
+    drum(6.57,.017,.055,.56,0xffefc2,true);
+    beacon=glowSprite(0xff613b,.6,.95);beacon.position.y=6.87;tower.add(beacon);
+    drum(6.86,.038,.038,.075,0xff5943,true)
+  })();
   function pine(x, z, s, delay){
     var grp = new THREE.Group();
     var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.34, 8), std(0x6b4630, 0.9));
@@ -1642,7 +1680,7 @@
     grp.userData.baseScale = s;
     return grp;
   }
-  [[-4.7,-2.6,1.1],[2.75,-3.75,1.0],[4.75,-2.5,1.15],
+  [[-4.7,-2.6,1.1],[2.75,-3.75,1.0],
    [-4.75,1.5,0.95],[4.75,1.55,1.0],[-3.6,3.75,0.9],[3.65,3.8,0.95],
    [-1.55,-1.15,0.8],[1.6,-1.2,0.85]
   ].forEach(function(p){ pine(p[0], p[1], p[2]); });
@@ -2693,6 +2731,7 @@
       mood:{ hemi:0.5, moon:0.95, warm:0.42, fog:0.0095, exp:1.03 } },
     { name:'冰河 · 拱桥', az:-0.48, pol:1.1, rad:11.2, target:[0.9,0.45,1.75], fov:0.88, ap:0.72,
       mood:{ hemi:0.66, moon:1.3, warm:0.16, fog:0.0072, exp:0.98 } },
+    { name:'广州塔 · 珠江夜色', az:.52,pol:1.31,rad:11.2,target:[3.58,3.6,-2.86],fov:.95,ap:.6,mood:{hemi:.52,moon:1.04,warm:.31,fog:.007,exp:1.0}},
     { name:'旋转木马', az:0.85, pol:1.0, rad:10.6, target:[-3.0,0.95,2.5], fov:0.84, ap:0.85,
       mood:{ hemi:0.52, moon:1.0, warm:0.38, fog:0.009, exp:1.02 } },
     { name:'信件 · 树顶的星', az:0.16, pol:0.8, rad:12.4, target:[0.65,2.35,1.1], fov:0.8, ap:0.9,
@@ -2704,7 +2743,7 @@
     var c = TOUR[i];
     var scale = clamp(baseRadius() / 16.4, 1, 1.42);
     return { name:c.name, az:c.az, pol:c.pol,
-      rad:(c.rad || Math.max(baseRadius()-2,innerWidth<=720?13.3*innerHeight/innerWidth:14.7)) * (c.rad ? scale : 1),
+      rad:(c.rad || Math.max(baseRadius()-2,innerWidth<=720?13.3*innerHeight/innerWidth:18.5)) * (c.rad ? scale : 1),
       target:new THREE.Vector3(c.target[0], c.target[1], c.target[2]),
       fov:c.fov, ap:c.ap, mood:c.mood };
   }
@@ -3008,8 +3047,8 @@
     if(state.mode==='client'){camera.clearViewOffset();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();return}
     camera.setViewOffset(innerWidth,innerHeight,innerWidth<=720?0:207,innerWidth<=720?innerHeight*.222:0,innerWidth,innerHeight);
   }
-  function makerTarget(){framing();cam.gTarget.set(0,.25,0);
-    cam.gRad=innerWidth<=720?Math.max(27,14.5*innerHeight/innerWidth):Math.max(18,17*innerHeight/(innerWidth-420));
+  function makerTarget(){framing();cam.gTarget.set(0,.85,0);
+    cam.gRad=innerWidth<=720?Math.max(27,14.5*innerHeight/innerWidth):Math.max(19.5,17*innerHeight/(innerWidth-420));
 
   }
   function showMaker(){
@@ -3097,7 +3136,7 @@
     makerEl.scrollTop=0;if(i===2)schedulePoster();
   };
   document.querySelectorAll('.steps button').forEach((el,i)=>el.onclick=()=>pageTo(i));pageTo(0);
-  var groups=[['looks','look',looks.map(a=>a[0])],['weather','snow',['静夜','轻雪','纷飞']],['shots','shot',['全景','集市','冰桥']]];
+  var groups=[['looks','look',looks.map(a=>a[0])],['weather','snow',['静夜','轻雪','纷飞']],['shots','shot',['全景','集市','冰桥','广州塔']]];
   groups.forEach(([id,key,labels])=>labels.forEach((label,i)=>{
     let btn=document.createElement('button');btn.textContent=label;
     if(id==='looks'){btn.style.setProperty('--a',looks[i][1]);btn.style.setProperty('--b',looks[i][2])}
@@ -3105,7 +3144,7 @@
   }));
   function viewShot(){
     makerTarget();let a=TOUR[state.shot];cam.gAz=a.az;cam.gPol=a.pol;
-    if(state.shot){cam.gRad*=state.shot===1?.48:.56;cam.gTarget.fromArray(a.target)}
+    if(state.shot){cam.gRad=state.shot===3?(innerWidth<=720?18.5:Math.max(11.7,cam.gRad*.61)):cam.gRad*(state.shot===1?.48:.56);cam.gTarget.fromArray(a.target)}
   }
   $('offline').onclick=function(){
     let html=original.replace('__CARD_DATA__',()=>encodeURIComponent(linkParams()).replace(/'/g,'%27'));
@@ -3117,7 +3156,7 @@
     for(let [v,c] of [[u.night,l[1]],[u.haze,l[2]]])v.value.fromArray(c.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
     u.veil.value=[.8,0,.22,0][state.look];coverSideMat.color.set(l[4]);spine.material.color.set(l[4]);scene.fog.color.set(l[2]);moonLight.color.set(l[5]);hemi.color.set(l[5]);
     snowPts.visible=state.snow!==0;snowPts.geometry.setDrawRange(0,Math.floor(snowPts.geometry.attributes.position.count*(state.snow===1?.38:1)));
-    document.querySelector('#caption strong').textContent=l[0];
+    document.querySelector('#caption strong').textContent=state.shot===3?'广州塔 · '+l[0]:l[0];
 
     optBtns.forEach(function(btn, i){
       var sel = !state.custom && i === state.blessingId;
@@ -3194,11 +3233,11 @@
       target:cam.target.clone(), aspect:camera.aspect };
     var wasPhase = phase, wasOpenT = openT;
     if (openT < 1){ cityState(1); }
-    let shot=TOUR[state.shot];cam.az=shot.az;cam.pol=shot.pol;cam.rad=state.shot?18:27.5;
+    let shot=TOUR[state.shot];cam.az=shot.az;cam.pol=shot.pol;cam.rad=state.shot===3?16:state.shot?18:27.5;
     camera.clearViewOffset();
     var oldSize=renderer.getSize(new THREE.Vector2()),oldRatio=renderer.getPixelRatio();
     renderer.setPixelRatio(1);renderer.setSize(W,H,false);
-    cam.target.set(0,-2.6,0);if(state.shot){cam.target.fromArray(shot.target);cam.target.y-=2.6}
+    cam.target.set(0,-2.6,0);if(state.shot){cam.target.fromArray(shot.target);cam.target.y-=state.shot===3?1.95:2.6}
     var savedFov = camera.fov;
     camera.fov = 46;
     camera.aspect = W / H;
@@ -3434,6 +3473,7 @@
 
     /* tree + lamps */
     treeStar.rotation.y += dt * 0.45;
+    beacon.material.opacity=.58+.39*Math.cos(t*3);
     treeStarGlow.material.opacity = 0.46 + Math.sin(t * 2.6) * 0.12;
     treeLightsMat.opacity = (0.82 + Math.sin(t * 3.1) * 0.16) * (0.15 + 0.85 * detailF);
     treeBoost = Math.max(0, treeBoost - dt * 14);

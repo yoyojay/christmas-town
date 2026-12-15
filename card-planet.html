@@ -460,11 +460,11 @@
     { word:'圆满', line:'愿这一年的努力，都被温柔接住。',
       full:'愿这一年的努力，都被温柔接住。圣诞快乐，愿这一年圆圆满满收尾，新一年顺顺利利开场。' }
   ];
-  BLESSINGS.push({word:'星愿',line:'把整个童话宇宙，折进这张贺卡。',full:'把整个童话宇宙，折进这张贺卡。愿每一个相信圣诞魔法的人，都收到满满的欢乐、温暖与爱。圣诞快乐！'});
+  BLESSINGS.push({word:'星愿',line:'把整个童话宇宙，折进这张贺卡。',full:'把整个童话宇宙折进一张贺卡，将无限的欢乐、温暖与祝福送给每一个相信圣诞魔法的人。'});
   var FESTIVALS = {
     christmas:{ label:'圣诞', eyebrow:'Merry Christmas', coverTitle:'圣诞小世界',
       coverSub:'小 莹 为 你 挑 的 祝 福', town:'圣诞小镇',
-      chapter:'圣诞星球，悄悄醒了', pageLabel:'十二月 · 圣诞' },
+      chapter:'一整颗圣诞星球，悄然苏醒', pageLabel:'十二月 · 圣诞' },
     newyear:{ label:'新年', eyebrow:'Happy New Year', coverTitle:'新年小世界',
       coverSub:'小 莹 为 你 挑 的 祝 福', town:'新年小镇',
       chapter:'这一年翻到这一页，是新年', pageLabel:'一月 · 新年' },
@@ -3554,8 +3554,8 @@
       openT = Math.min(1, openT + rawDt / (reduced ? 2.2 : 8.8));
       cityState(openT);
       if (state.mode === 'client'){
-        var stage = openT < 0.16 ? 0 : openT < 0.4 ? 1 : openT < 0.54 ? 2
-          : openT < 0.76 ? 3 : 4;
+        var stage = openT < 0.16 ? 0 : openT < 0.46 ? 1 : openT < 0.70 ? 2
+          : openT < 0.84 ? 3 : openT < 0.90 ? 4 : 5;
         if (stage !== openBook._stage){
           openBook._stage = stage;
           if (stage === 1){
@@ -3563,13 +3563,14 @@
               setTimeout(function(){ Music.flip(); }, ms);
             });
           } else if (stage === 2) Music.flip();
-          else if (stage === 3 || stage === 4) Music.rise();
+          else if (stage === 3) Music.rise();
           hintLine.innerHTML = [
-            '当「这一年」这本书轻轻展开……',
-            '四季从指尖翻过……',
-            '一颗小小的星球，悄悄醒来……',
-            '宫殿亮起灯，木马转起来了……',
-            '听，星环列车和雪橇的铃声……'
+            '当这一年这本书轻轻展开',
+            '一整颗圣诞星球，悄然苏醒',
+            '童话宫殿亮起灯光',
+            '圣诞列车穿越星环',
+            '旋转木马载着可爱的小动物',
+            '圣诞老人驾着雪橇驶过璀璨星空'
           ][stage];
         }
         var showChapter = openT > 0.4 && openT < 0.66;
