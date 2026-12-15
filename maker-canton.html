@@ -381,7 +381,7 @@
   <div class="field">
     <label for="baseInput">部署地址（可选）</label>
     <input id="baseInput" type="text" value="https://yoyojay.github.io/christmas-town/" placeholder="页面部署到静态托管后，把地址填在这里" autocomplete="off" />
-    <p class="hint">填了部署地址，生成的就是可直接发给客户的完整专属链接；不填则生成链接参数，拼在部署地址后面即可。</p>
+    <p class="hint">填了部署地址，生成的就是可直接发给客户的完整专属链接；不填则生成链接参数，拼在部署地址后面即可。链接里的 # 段是给客户看的防伪备份，微信和预览器不会剥掉它，复制时请整条复制，别删 # 后面的内容。</p>
   </div>
 
   <div class="field">
@@ -3126,9 +3126,15 @@
   }
   function fullLink(){
     var base = state.base.trim();
-    if (!base) return linkParams();
-    if (base.indexOf('?') !== -1) return base + '&' + linkParams().slice(1);
-    return base + linkParams();
+    var q = linkParams();              /* ?name=...&custom=1 */
+    var pair = q.slice(1);             /* name=...&custom=1  */
+    /* 参数同时写进 ? 与 # 两段：微信/预览器/拦截插件会剥掉 ? 段，
+       但 # 段是纯客户端的，不会被剥。两段都在，客户链接才不会退回制作台。 */
+    var dual = q + '#' + pair;
+    if (!base) return dual;
+    base = base.split('#')[0];
+    if (base.indexOf('?') !== -1) return base + '&' + pair + '#' + pair;
+    return base + dual;
   }
   window.pageTo=function(i){
     document.querySelectorAll('#maker section').forEach((el,j)=>el.hidden=j!==i);
@@ -3687,7 +3693,15 @@
   /* ================= init ================= */
   (function init(){
     var params = null;
-    try { params = new URLSearchParams(packed.startsWith('%')?decodeURIComponent(packed):window.location.search); } catch(e){}
+    try {
+      if (packed.startsWith('%')) params = new URLSearchParams(decodeURIComponent(packed));
+      else {
+        params = new URLSearchParams(window.location.search);
+        /* # 段做兜底：? 被剥掉时，# 里的参数补回来 */
+        var hashQuery = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        hashQuery.forEach(function(v, k){ if (!params.get(k)) params.set(k, v); });
+      }
+    } catch(e){}
     if (params && (params.get('name') || params.get('blessing'))){
       state.fromLink = true;
       state.name = cleanName(params.get('name') || '');
