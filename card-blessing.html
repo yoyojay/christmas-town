@@ -379,7 +379,7 @@
   <div class="field">
     <label for="baseInput">部署地址（可选）</label>
     <input id="baseInput" type="text" value="https://yoyojay.github.io/christmas-town/" placeholder="页面部署到静态托管后，把地址填在这里" autocomplete="off">
-    <p class="hint">填了部署地址，生成的就是可直接发给客户的完整专属链接；不填则生成链接参数，拼在部署地址后面即可。链接里的 # 段是给客户看的防伪备份，微信和预览器不会剥掉它，复制时请整条复制，别删 # 后面的内容。</p>
+    <p class="hint">填了部署地址，生成的就是可直接发给客户的短链接，整条复制发微信即可。参数放在 # 后面，微信不会剥掉，也不会因为链接太长被截断。</p>
   </div>
 
   <div class="field">
@@ -3023,43 +3023,30 @@
     blessingGrid.appendChild(btn);
     return btn;
   });
+  /* 短链编码：中文与全角标点原样保留，只转义会破坏参数分隔的字符 */
+  function shortEnc(s){
+    var out = '', arr = Array.from(String(s || ''));
+    for (var i = 0; i < arr.length; i++){
+      var ch = arr[i], c = ch.codePointAt(0);
+      if (/^[A-Za-z0-9\-_.!~*'()]$/.test(ch) ||
+          (c >= 0x2E80 && c <= 0x9FFF) || (c >= 0x3000 && c <= 0x303F) ||
+          (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFE30 && c <= 0xFE4F) ||
+          (c >= 0xFF00 && c <= 0xFFEF)) out += ch;
+      else out += encodeURIComponent(ch);
+    }
+    return out;
+  }
   function linkParams(){
-    var b = state.custom ? encodeURIComponent(state.custom) : String(state.blessingId + 1);
-    return '?name=' + encodeURIComponent(displayName()) + '&blessing=' + b +
-      '&fest=' + state.festival+'&look='+state.look+'&snow='+state.snow+'&shot='+state.shot+'&custom='+Number(!!state.custom);
+    var b = state.custom ? shortEnc(state.custom) : String(state.blessingId + 1);
+    var fest = state.festival === 'christmas' ? '' : '&f=' + state.festival;
+    var gift = state.gift ? '&g=' + shortEnc(state.gift) : '';
+    /* 只写 # 段：微信/预览器不剥 hash，也不会发到服务器，链接短一半以上 */
+    return '#n=' + shortEnc(displayName()) + '&b=' + b + fest + gift;
   }
   function fullLink(){
-    var base = state.base.trim();
-    var q = linkParams();              /* ?name=...&custom=1 */
-    var pair = q.slice(1);             /* name=...&custom=1  */
-    /* 参数同时写进 ? 与 # 两段：微信/预览器/拦截插件会剥掉 ? 段，
-       但 # 段是纯客户端的，不会被剥。两段都在，客户链接才不会退回制作台。 */
-    var dual = q + '#' + pair;
-    if (!base) return dual;
-    base = base.split('#')[0];
-    if (base.indexOf('?') !== -1) return base + '&' + pair + '#' + pair;
-    return base + dual;
+    var base = state.base.trim().split('#')[0].split('?')[0];
+    return base + linkParams();
   }
-  window.pageTo=function(i){
-    document.querySelectorAll('#maker section').forEach((el,j)=>el.hidden=j!==i);
-    document.querySelectorAll('.steps button').forEach((el,j)=>el.classList.toggle('sel',i===j));
-    makerEl.scrollTop=0;if(i===2)schedulePoster();
-  };
-  document.querySelectorAll('.steps button').forEach((el,i)=>el.onclick=()=>pageTo(i));pageTo(0);
-  var groups=[['looks','look',looks.map(a=>a[0])],['weather','snow',['静夜','轻雪','纷飞']],['shots','shot',['全景','集市','冰桥']]];
-  groups.forEach(([id,key,labels])=>labels.forEach((label,i)=>{
-    let btn=document.createElement('button');btn.textContent=label;
-    if(id==='looks'){btn.style.setProperty('--a',looks[i][1]);btn.style.setProperty('--b',looks[i][2])}
-    btn.onclick=()=>{state[key]=i;if(key==='shot')viewShot();refreshMaker()};$(id).append(btn);
-  }));
-  function viewShot(){
-    makerTarget();let a=TOUR[state.shot];cam.gAz=a.az;cam.gPol=a.pol;
-    if(state.shot){cam.gRad*=state.shot===1?.48:.56;cam.gTarget.fromArray(a.target)}
-  }
-  $('offline').onclick=function(){
-    let html=original.replace('__CARD_DATA__',()=>encodeURIComponent(linkParams()).replace(/'/g,'%27'));
-    let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download=festival().coverTitle+'-'+displayName()+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
-  };
   function refreshMaker(){
     groups.forEach(([id,key])=>Array.from($(id).children).forEach((btn,i)=>{btn.classList.toggle('sel',state[key]===i);btn.setAttribute('aria-pressed',state[key]===i)}));
     let l=looks[state.look],u=sky.material.uniforms;
@@ -3603,6 +3590,12 @@
         /* # 段做兜底：? 被剥掉时，# 里的参数补回来 */
         var hashQuery = new URLSearchParams(window.location.hash.replace(/^#/, ''));
         hashQuery.forEach(function(v, k){ if (!params.get(k)) params.set(k, v); });
+      /* 短参数名映射，兼容旧长名链接 */
+      var alias = {n:'name', b:'blessing', f:'fest', g:'gift', o:'open'};
+      Object.keys(alias).forEach(function(short){
+        var val = params.get(short);
+        if (val !== null && !params.get(alias[short])) params.set(alias[short], val);
+      });
       }
     } catch(e){}
     if (params && (params.get('name') || params.get('blessing'))){
