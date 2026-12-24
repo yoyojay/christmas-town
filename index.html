@@ -660,8 +660,8 @@
 
   <div class="field">
     <label for="baseInput">部署地址（可选）</label>
-    <input id="baseInput" type="text" placeholder="页面部署到静态托管后，把地址填在这里" autocomplete="off" />
-    <p class="hint">填了部署地址，生成的就是可直接发给客户的完整专属链接；不填则生成链接参数，拼在部署地址后面即可。</p>
+    <input id="baseInput" type="text" value="https://yoyojay.github.io/christmas-town/" placeholder="页面部署到静态托管后，把地址填在这里" autocomplete="off" />
+    <p class="hint">填了部署地址，生成的就是可直接发给客户的完整专属链接；不填则生成链接参数，拼在部署地址后面即可。链接里的 # 段是防伪备份，微信和预览器不会剥掉它，复制时请整条复制，别删 # 后面的内容。</p>
   </div>
 
   <div class="field">
@@ -750,7 +750,7 @@
       coverSub:'小 莹 为 你 挑 的 祝 福', town:'生日小镇',
       chapter:'这一年翻到这一页，是你的生日', pageLabel:'今天 · 生日' }
   };
-  var state = { name:'', blessingId:0, custom:'', gift:'', base:'', fromLink:false,
+  var state = { name:'', blessingId:0, custom:'', gift:'', base:'https://yoyojay.github.io/christmas-town/', fromLink:false,
     mode:'maker', festival:'christmas' };
   function festival(){ return FESTIVALS[state.festival] || FESTIVALS.christmas; }
   function $(id){ return document.getElementById(id); }
@@ -3235,9 +3235,15 @@
   }
   function fullLink(){
     var base = state.base.trim();
-    if (!base) return linkParams();
-    if (base.indexOf('?') !== -1) return base + '&' + linkParams().slice(1);
-    return base + linkParams();
+    var q = linkParams();              /* ?name=...&blessing=... */
+    var pair = q.slice(1);             /* name=...&blessing=...  */
+    /* 参数同时写进 ? 与 #：微信/预览器/拦截插件会剥掉 ? 段，
+       # 段纯客户端不会被剥，客户链接才不会退回制作台。 */
+    var dual = q + '#' + pair;
+    if (!base) return dual;
+    base = base.split('#')[0];
+    if (base.indexOf('?') !== -1) return base + '&' + pair + '#' + pair;
+    return base + dual;
   }
   function refreshMaker(){
     optBtns.forEach(function(btn, i){
@@ -3999,7 +4005,12 @@
   /* ================= init ================= */
   (function init(){
     var params = null;
-    try { params = new URLSearchParams(window.location.search); } catch(e){}
+    try {
+      params = new URLSearchParams(window.location.search);
+      /* # 段兜底：? 段被剥时，用 # 里的同名参数补回来 */
+      var hashQuery = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      hashQuery.forEach(function(v, k){ if (!params.get(k)) params.set(k, v); });
+    } catch(e){}
     if (params && (params.get('name') || params.get('blessing') || params.get('open') !== null)){
       state.fromLink = !!(params.get('name') || params.get('blessing'));
       state.name = cleanName(params.get('name') || '');
